@@ -2,7 +2,7 @@
 
 Integrantes del proyecto:
 -Funes Santamaría José Roberto
-
+-Gutiérrez Cruz Alison
 
 
 Grupo: 3BV1
