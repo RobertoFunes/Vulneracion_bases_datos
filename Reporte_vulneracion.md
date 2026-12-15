@@ -51,3 +51,39 @@ Después de concluir la prueba con wafw00ll, probamos la seguridad con Nuclei us
 nuclei -u https://saecescijuc.com/saev3/ -rl 20 -o salida.txt
 
 !(Nuclei)[/evidencias/6.png]
+
+Durante el análisis, se obtuvieron 49 coincidencias que correspondían a niveles de severidad "info" y "low", los cuales también nos dieron pistas sobre aspectos vulnerables de la página, aunque no explotables fácilmente. Dentro del texto detectamos la siguiente línea:
+
+
+
+* \[git-config] \[http] \[medium] https://saecescijuc.com/saev3/.git/config
+
+
+!(Vulnerabilidad)\[/evidencias/7.png]
+
+La línea resalta por tener una advertencia de nivel medio, al consultar con una IA el significado de la línea, averiguamos que la plantilla "git-config" de nuclei detecta que el archivo .git/config del servidor es accesible públicamente por HTTP. Ese archivo forma parte del directorio .git/, donde Git almacena todo el repositorio de la aplicación, es decir: código fuente, historial de commits, ramas y objetos. Si bien no otorga ejecución de código ni control inmediato del servidor, sí constituye una filtración de información sensible que podría facilitar que un atacante explote otros puntos débiles con métodos de pentest más avanzados.
+
+Para confirmar que esta señal de riesgo medio fuera una vulnerabilidad explotable, accedimos mediante la URL.
+
+https://saecescijuc.com/saev3/.git/config
+
+Al mostrarse el contenido del archivo de configuración de Git, confirmamos que el directorio .git/ completo estaba disponible completamente, incluyendo los archivos clave para reconstruir el repositorio:
+
+https://saecescijuc.com/saev3/.git/HEAD
+
+https://saecescijuc.com/saev3/.git/index
+
+https://saecescijuc.com/saev3/.git/logs/HEAD
+
+https://saecescijuc.com/saev3/.git/objects/
+
+Hicimos uso de git-dumper ara poder extraer el repositorio y resconstruirlo de forma local en la computadora, lo descargamos con el siguiente comando lo clonamos con el segundo comando:
+
+
+
+* pip install git-dumper
+* git-dumper https://saecescijuc.com/saev3/.git/ ./dump
+
+
+
+Teniendo el repositorio clonado de forma local, encargamos a una IA la búsqueda de credenciales de la base de datos  (usuario/contraseña de MySQL en todos los archivos), llaves de API, tokens, secretos de sesión, contraseñas viejas que se "borraron" en un commit posterior pero siguen en el historial, rutas internas, lógica de la app y endpoints ocultos que pudieran sernos útiles para extraer información, además el scan registro MySQL abierto en el puerto 3306.
