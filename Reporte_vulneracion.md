@@ -87,3 +87,16 @@ Hicimos uso de git-dumper ara poder extraer el repositorio y resconstruirlo de f
 
 
 Teniendo el repositorio clonado de forma local, encargamos a una IA la búsqueda de credenciales de la base de datos  (usuario/contraseña de MySQL en todos los archivos), llaves de API, tokens, secretos de sesión, contraseñas viejas que se "borraron" en un commit posterior pero siguen en el historial, rutas internas, lógica de la app y endpoints ocultos que pudieran sernos útiles para extraer información, además el scan registro MySQL abierto en el puerto 3306.
+
+Durante el escaneo de los archivos, la IA logró detectar vulnerabilidadades serias, que enlistamos a continuación:
+Durante el escaneo de los archivos, la IA logró detectar vulnerabilidades serias, que entistamos a continuación:
+* Vulnerabilidad de riesgo medio en app\\Controllers\\Funciones\\Mail.php (líneas 51-83):
+Expone la infraestructura de correo: el servidor SMTP "preinscripcion. cescijuc. com", el puerto, y la cuenta
+"no. responder@preinscripcion.cescijuc.com". La contraseña aquí sí viene de env(), pero revelar un usuario y servidor
+válidos facilita ataques dirigidos o de fuerza bruta contra esa cuenta.
+* Vulnerabilidad grave en app\\Controllers\\Funciones\\HubSpot.php (líneas 9-16):
+Hay un bloque de comentarios con credenciales reales hardcodeadas detectadas por la IA: la cuenta "no-
+responder@preinscripcion.cescijuc.com"
+, su contraseña en texto plano, el servidor y el puerto, lo que nos dió acceso
+directo a la cuenta de correo institucional, esto es especialmente peligroso para la universidad CESIJUC, porque un atacante podría enviar correos suplantando a la institución y, posiblemente, leer el buzón y que en este se encuentren
+contraseñas o información personal sobre alumnos y docentes. 
