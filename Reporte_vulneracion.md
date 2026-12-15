@@ -5,15 +5,15 @@ El proceso de vulneración se documentó en el siguiente proceso:
 Verificamos con ‘pyhton --version’ que Python (código en el que se encuentra construido sqlmap) esté instalado en la computadora.
 De acuerdo con la sugerencia del profesor, se usó la herramienta sqlmap, descagánola en la computadora usando comandos, la siguiente imagen muestra la ejecución del comando en CMD y el resultado de la instalación y actualización de sqlmap.
 
-!(instalacion_sqlmap)[../evidencias/1.png]
+!(instalacion_sqlmap)[/evidencias/1.png]
 
 Se realizó la descarga de wafw00f para identificar que WAF protege la página objetivo
 
-!(instalacion_wafw00f)[../evidencias/2.png]
+!(instalacion_wafw00f)[/evidencias/2.png]
 
 Se realizó la descarga de go y se comprobó en CMD, esto como paso previo a la instalación de Nuclei ejecutando comando en CMD
 
-!(instalacion_nuclei)[../evidencias/3.png]
+!(instalacion_nuclei)[/evidencias/3.png]
 
 2. Búsqueda de página web
 
@@ -32,7 +32,7 @@ Este comando realiza lo siguiente:
 
 Con el comando anterior pudimos realizar búsquedas más profundas en la seguridad y filtros de la página, los resultados arrojaron que ningún parámetro parece ser inyectable. En la siguiente imagen se muestra solo un fragmento del resultado, pues es un texto largo.
 
-!(sqlmap)[../evidencias/4.png]
+!(sqlmap)[/evidencias/4.png]
 
 En los resultados no se encontró ninguna vulnerabilidad muy evidente ni parámetros no inyectables, usamos wafw00f para saber si es que esta página estaba protegida por un WAF que impidiera el paso de SQLi desde sqlamp, usamos el comando:
 
@@ -44,10 +44,10 @@ Este comando realiza lo siguiente:
 
 El uso del anterior comando nos reveló que según wafw00f, la página parecía no estar protegida por un WAF, lo que no quiere decir que no exista uno en modo "stealth" o que automáticamente sea vulnerable por este simple hecho, por lo que continuamos la auditoría usando Nuclei; el resultado del análisis con wafw00f se muestra en la siguiente imagen adjunta.
 
-!(wafw00f)[../evidencias/5.png]
+!(wafw00f)[/evidencias/5.png]
 
 Después de concluir la prueba con wafw00ll, probamos la seguridad con Nuclei usando el siguiente comando:
 
 nuclei -u https://saecescijuc.com/saev3/ -rl 20 -o salida.txt
 
-!(Nuclei)[../evidencias/6.png]
+!(Nuclei)[/evidencias/6.png]
