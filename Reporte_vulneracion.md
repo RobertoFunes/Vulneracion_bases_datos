@@ -82,7 +82,7 @@ Hicimos uso de git-dumper ara poder extraer el repositorio y resconstruirlo de f
 
 
 * pip install git-dumper
-* git-dumper https://saecescijuc.com/saev3/.git/ ./dump
+* git-dumper https://saecescijuc.com/saev3/.git/./dump
 
 
 
